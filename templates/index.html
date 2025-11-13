@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+</head>
+<body>
+
+</body>
+</html><!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <title>BioIntel — Multi-Organ Health Predictor</title>
+    <link rel="stylesheet" href="/static/style.css" />
+  </head>
+  <body>
+    <div class="container">
+      <h1>BioIntel — Predictive System for Internal Organs</h1>
+      <form action="/predict" method="post" class="form">
+        <label>Heart Rate</label>
+        <input name="heart_rate" type="number" step="any" required>
+
+        <label>Blood Pressure (Systolic)</label>
+        <input name="blood_pressure_sys" type="number" step="any" required>
+
+        <label>Blood Pressure (Diastolic)</label>
+        <input name="blood_pressure_dia" type="number" step="any" required>
+
+        <label>SpO₂ (%)</label>
+        <input name="spo2" type="number" step="any" required>
+
+        <label>Temperature (°C)</label>
+        <input name="temperature" type="number" step="any" required>
+
+        <label>Respiratory Rate</label>
+        <input name="respiratory_rate" type="number" step="any" required>
+
+        <label>Creatinine</label>
+        <input name="creatinine" type="number" step="any" required>
+
+        <label>Bilirubin</label>
+        <input name="bilirubin" type="number" step="any" required>
+
+        <label>Platelets</label>
+        <input name="platelets" type="number" step="any" required>
+
+        <button type="submit">Predict</button>
+      </form>
+
+      {% if prediction %}
+        <div class="result">
+          <h2>Prediction</h2>
+          {% if prediction is string %}
+            <p>{{ prediction }}</p>
+          {% else %}
+            <ul>
+              {% for line in prediction %}
+                <li>{{ line }}</li>
+              {% endfor %}
+            </ul>
+          {% endif %}
+        </div>
+      {% endif %}
+    </div>
+  </body>
+</html>
